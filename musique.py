@@ -6,7 +6,7 @@
 # difficile à maintenir et à étendre.
 # Votre travail : le réusiner en appliquant les patrons appris.
 # ============================================================
-import abc from ABC, abstractmethod
+from abc import ABC, abstractmethod
 
 
 # ============================================================
@@ -14,10 +14,6 @@ import abc from ABC, abstractmethod
 # ============================================================
 
 class ComposantAudio(ABC):
-
-    @abstractmethod
-    def titre():
-        pass
 
     @abstractmethod
     def duree_totale():
@@ -31,13 +27,16 @@ class ComposantAudio(ABC):
     def afficher():
         pass
 
+
+
+
     
 
 # ============================================================
 # Chanson
 # ============================================================
 
-class Chanson:
+class Chanson(ComposantAudio):
     def __init__(self, titre: str, artiste: str, duree: float):
         self._titre   = titre
         self._artiste = artiste
@@ -51,9 +50,12 @@ class Chanson:
     def artiste(self) -> str:
         return self._artiste
 
-    @property
-    def duree(self) -> float:
+    
+    def duree_totale(self) -> float:
         return self._duree
+
+    def nombre_pistes(self):
+        return 1
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
@@ -65,11 +67,11 @@ class Chanson:
 # Album
 # ============================================================
 
-class Album:
+class Album(ComposantAudio):
     def __init__(self, titre: str, artiste: str):
         self._titre    = titre
         self._artiste  = artiste
-        self._chansons = []   # contient uniquement des Chanson
+        self._chansons: list[Chanson]  = []  # contient uniquement des Chanson
 
     @property
     def titre(self) -> str:
@@ -79,13 +81,10 @@ class Album:
         self._chansons.append(chanson)
 
     def duree_totale(self) -> float:
-        total = 0.0
-        for c in self._chansons:
-            total += c._duree   # accès direct à l'attribut privé — pas idéal
-        return total
+        return sum(e.duree_totale() for e in self._chansons)
 
     def nombre_pistes(self) -> int:
-        return len(self._chansons)   # suppose que chaque élément est une Chanson
+        return sum(e.nombre_pistes() for e in self._chansons)   # suppose que chaque élément est une Chanson
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
@@ -99,10 +98,10 @@ class Album:
 # Playlist
 # ============================================================
 
-class Playlist:
+class Playlist(ComposantAudio):
     def __init__(self, nom: str):
         self._nom      = nom
-        self._elements = []   # peut contenir des Chanson, Album ou Playlist
+        self._elements: list[Chanson, Album, Playlist] = []  # peut contenir des Chanson, Album ou Playlist
 
     @property
     def nom(self) -> str:
@@ -112,36 +111,10 @@ class Playlist:
         self._elements.append(element)
 
     def duree_totale(self) -> float:
-        total = 0.0
-        for e in self._elements:
-            if isinstance(e, Chanson):
-                total += e._duree
-            elif isinstance(e, Album):
-                total += e.duree_totale()
-            elif isinstance(e, Playlist):
-                # Imbrication d'un seul niveau — ne fonctionne pas au-delà
-                for sous_e in e._elements:
-                    if isinstance(sous_e, Chanson):
-                        total += sous_e._duree
-                    elif isinstance(sous_e, Album):
-                        total += sous_e.duree_totale()
-        return total
+        return sum(e.duree_totale() for e in self._elements)
 
     def nombre_pistes(self) -> int:
-        count = 0
-        for e in self._elements:
-            if isinstance(e, Chanson):
-                count += 1
-            elif isinstance(e, Album):
-                count += len(e._chansons)
-            elif isinstance(e, Playlist):
-                # Imbrication d'un seul niveau — ne fonctionne pas au-delà
-                for sous_e in e._elements:
-                    if isinstance(sous_e, Chanson):
-                        count += 1
-                    elif isinstance(sous_e, Album):
-                        count += len(sous_e._chansons)
-        return count
+        return sum(e.nombre_pistes() for e in self._elements)
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
