@@ -6,7 +6,32 @@
 # difficile à maintenir et à étendre.
 # Votre travail : le réusiner en appliquant les patrons appris.
 # ============================================================
+import abc from ABC, abstractmethod
 
+
+# ============================================================
+# ComposantAudio
+# ============================================================
+
+class ComposantAudio(ABC):
+
+    @abstractmethod
+    def titre():
+        pass
+
+    @abstractmethod
+    def duree_totale():
+        pass
+
+    @abstractmethod
+    def nombre_pistes():
+        pass
+
+    @abstractmethod
+    def afficher():
+        pass
+
+    
 
 # ============================================================
 # Chanson

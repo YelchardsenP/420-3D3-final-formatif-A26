@@ -19,7 +19,7 @@ s1 = Chanson("Bohemian Rhapsody", "Queen",           354.0)
 s2 = Chanson("We Will Rock You",  "Queen",           122.0)
 s3 = Chanson("Thriller",          "Michael Jackson", 358.0)
 s4 = Chanson("Billie Jean",       "Michael Jackson", 294.0)
-s5 = Chanson("Hotel California",  "Eagles",          391.0)
+s5 = Chanson("Attitude",          "IVE",             391.0)
 s6 = Chanson("Go Your Own Way",   "Fleetwood Mac",   215.0)
 s7 = Chanson("Dreams",            "Fleetwood Mac",   254.0)
 
