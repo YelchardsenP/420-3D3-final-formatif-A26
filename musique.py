@@ -9,6 +9,7 @@
 from abc import ABC, abstractmethod
 
 
+
 # ============================================================
 # ComposantAudio
 # ============================================================
@@ -123,6 +124,37 @@ class Playlist(ComposantAudio):
         for e in self._elements:
             e.afficher(indent + 1)
 
+# ============================================================
+# FABRIQUE
+# ============================================================
+
+
+def creer_composant(type_composant: str, donnees: dict): -> ComposantAudio:
+
+    _composants = {
+        "chanson": Chanson,
+        "album": Album,
+        "playlist": Playlist,
+    }
+
+    cle = type_composant.lower()
+    classe = _composants.get(cle)
+    if not classe:
+        raise ValueError(f"Type de composant inconnu : {type_composant}")
+    return classe 
+
+    # STUFF
+    if type_composant == "chanson":
+        return Chanson(donnees["titre"], donnees["artiste"], donnees["duree"])
+    
+    elif type_composant == "album":
+         return Chanson(donnees["titre"], donnees["artiste"], donnees["duree"])
+    
+    elif type_composant == "playlist":
+        return Playlist(donnees["nom"])
+
+
+    
 
 # ============================================================
 # Programme principal — pour tester
